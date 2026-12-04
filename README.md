@@ -52,6 +52,18 @@ a bedroom count (for example, "2 bedrooms"). When no listing matches, the API
 returns an empty `results` array and a friendly message. Run the API tests with
 `npm test`.
 
+## Deploying the frontend to GitHub Pages
+
+The GitHub Actions workflow builds and publishes the frontend when changes are
+pushed to `main`. In the repository, open **Settings → Pages** and set the
+deployment source to **GitHub Actions**. The project is configured for the
+`https://amrita40.github.io/real-estate-work/` project-site path.
+
+GitHub Pages only hosts static frontend files; it does not run the Express
+chat API. The chatbot API must be deployed separately and its public URL
+configured in the frontend before chat requests can work on the published
+site.
+
 ## Technical Overview
 
 The platform is built using:

@@ -12,7 +12,7 @@ import { Scene } from "./Scene";
 
 export const scenes = [
   {
-    path: "models/house1.glb",
+    path: `${import.meta.env.BASE_URL}models/house1.glb`,
     mainColor: "#c0ffe1",
     name: "Modern Villa with Pool",
     description: "A modern urban house with sleek design and efficient use of space, perfect for city living.",
