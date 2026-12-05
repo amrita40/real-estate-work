@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { FiMessageCircle, FiSend, FiX } from 'react-icons/fi';
 import './ChatWidget.css';
 
+const chatApiUrl = import.meta.env.VITE_CHAT_API_URL || '/chat';
+
 const initialMessages = [
   {
     id: 'welcome',
@@ -44,11 +46,18 @@ function ChatWidget() {
     setIsSending(true);
 
     try {
-      const response = await fetch('/chat', {
+      const response = await fetch(chatApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: text }),
       });
+
+      if (!response.headers.get('content-type')?.includes('json')) {
+        throw new Error(
+          'The chat endpoint returned a webpage instead of JSON. Set VITE_CHAT_API_URL to the deployed chat API URL.'
+        );
+      }
+
       const data = await response.json();
 
       if (!response.ok) {

@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "city": "New York",
+    "bedrooms": 2,
+    "price": 1100
+  },
+  {
+    "id": 2,
+    "city": "New York",
+    "bedrooms": 1,
+    "price": 1150
+  },
+  {
+    "id": 3,
+    "city": "New York",
+    "bedrooms": 3,
+    "price": 1800
+  },
+  {
+    "id": 4,
+    "city": "San Francisco",
+    "bedrooms": 1,
+    "price": 2000
+  },
+  {
+    "id": 5,
+    "city": "San Francisco",
+    "bedrooms": 2,
+    "price": 2500
+  },
+  {
+    "id": 6,
+    "city": "Austin",
+    "bedrooms": 2,
+    "price": 1000
+  },
+  {
+    "id": 7,
+    "city": "Chicago",
+    "bedrooms": 1,
+    "price": 950
+  }
+]

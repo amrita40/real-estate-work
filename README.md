@@ -60,9 +60,11 @@ deployment source to **GitHub Actions**. The project is configured for the
 `https://amrita40.github.io/real-estate-work/` project-site path.
 
 GitHub Pages only hosts static frontend files; it does not run the Express
-chat API. The chatbot API must be deployed separately and its public URL
-configured in the frontend before chat requests can work on the published
-site.
+chat API. Deploy the chat API separately, then add a repository Actions
+variable named `VITE_CHAT_API_URL` with its full public endpoint, including
+`/chat` (for example, `https://your-api.example.com/chat`). The Pages workflow
+uses this value when building the frontend. The chat endpoint allows
+cross-origin requests because it only searches the public sample listings.
 
 ## Technical Overview
 
