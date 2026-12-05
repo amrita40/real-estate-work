@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiMessageCircle, FiSend, FiX } from 'react-icons/fi';
+import { createChatResponse } from '../../utils/propertyChat.mjs';
 import './ChatWidget.css';
-
-const chatApiUrl = import.meta.env.VITE_CHAT_API_URL || '/chat';
 
 const initialMessages = [
   {
@@ -34,7 +33,7 @@ function ChatWidget() {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
 
-  async function sendMessage(message = input) {
+  function sendMessage(message = input) {
     const text = message.trim();
     if (!text || isSending) return;
 
@@ -46,23 +45,7 @@ function ChatWidget() {
     setIsSending(true);
 
     try {
-      const response = await fetch(chatApiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: text }),
-      });
-
-      if (!response.headers.get('content-type')?.includes('json')) {
-        throw new Error(
-          'The chat endpoint returned a webpage instead of JSON. Set VITE_CHAT_API_URL to the deployed chat API URL.'
-        );
-      }
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'The chat request could not be completed.');
-      }
+      const data = createChatResponse(text);
 
       setMessages((currentMessages) => [
         ...currentMessages,
@@ -80,7 +63,7 @@ function ChatWidget() {
         {
           id: `${Date.now()}-error`,
           role: 'assistant',
-          content: `I couldn't reach the property search service. Make sure the chat API is running and try again. (${detail})`,
+          content: `I couldn't search property listings. (${detail})`,
           results: [],
         },
       ]);

@@ -32,8 +32,6 @@ jobs:
 
       - name: Build site
         run: npm run build
-        env:
-          VITE_CHAT_API_URL: ${{ vars.VITE_CHAT_API_URL }}
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
